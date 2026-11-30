@@ -23,13 +23,13 @@ const TOC = [
   ["skills", "Technical skills"],
 ] as const;
 
-const WEASSIST_PICK = [1, 8, 10, 7, 2, 3];
+const CURRENT_PICK = [1, 8, 10, 7, 2, 3];
 const WRAP = "mx-auto w-full max-w-5xl px-5 sm:px-8";
 const H2 = "cut-title text-3xl sm:text-4xl";
 const PILL = "tab h-9 gap-2 px-3.5 hover:bg-muted";
 
 export default function Page() {
-  const [weassist, ...earlier] = DATA.work;
+  const [current, ...earlier] = DATA.work;
   return (
     <main className="flex flex-col gap-24 pb-16 [overflow-wrap:anywhere] sm:gap-32">
       <section id="hero" className="glow-wash relative pt-36 pb-4 sm:pt-44">
@@ -137,15 +137,15 @@ export default function Page() {
             <ol className="mt-8 grid gap-10">
               <li>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <a href={weassist.href} target="_blank" rel="noopener noreferrer" className="ink-link inline-flex items-center gap-1 text-xl font-semibold">
-                    {weassist.company} <ArrowUpRight className="size-4" aria-hidden />
+                  <a href={current.href} target="_blank" rel="noopener noreferrer" className="ink-link inline-flex items-center gap-1 text-xl font-semibold">
+                    {current.company} <ArrowUpRight className="size-4" aria-hidden />
                   </a>
-                  <span className="text-muted-foreground">{weassist.start} to now</span>
+                  <span className="text-muted-foreground">{current.start} to now</span>
                 </div>
-                <p className="mt-1 text-ink">{weassist.title}</p>
+                <p className="mt-1 text-ink">{current.title}</p>
                 <ul className="mt-5 grid list-disc gap-3 pl-5 leading-relaxed marker:text-muted-foreground">
-                  {WEASSIST_PICK.map((i) => (
-                    <li key={i}>{weassist.description[i]}</li>
+                  {CURRENT_PICK.map((i) => (
+                    <li key={i}>{current.description[i]}</li>
                   ))}
                 </ul>
               </li>

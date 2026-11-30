@@ -14,7 +14,7 @@
 
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SECTIONS, SECTION_IDS, SUGGESTIONS, buildGuidePrompt } from "../src/lib/site-sections.ts";
@@ -22,6 +22,15 @@ import { checkGrounding, GROUNDING_CASES } from "../src/lib/grounding.ts";
 import { PUBLIC_FACTS, FACTS_BRIEF, LICENCE } from "../src/lib/public-facts.ts";
 import { tokenise, similarity, SIMILARITY_CASES } from "../worker/cache.ts";
 import { guardSql, HOSTILE_SQL, ALLOWED_SQL } from "../src/lib/sql-guard.ts";
+
+// Employer names live in the account-local denylist (agentops spec 148), never in this repo.
+const DENY_FILE = join(process.env.USERPROFILE || "", "cloud", "agent-state", "employer-denylist.tsv");
+const DENY = existsSync(DENY_FILE)
+  ? readFileSync(DENY_FILE, "utf8").split(/\r?\n/).filter((l) => l && !l.startsWith("#")).map((l) => (l.split("\t")[1] || "").trim()).filter(Boolean)
+  : [];
+// The guide may name employers the public resume names; every other listed term stays forbidden.
+const RESUME_TEXT = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "resume", "resume.json"), "utf8").toLowerCase();
+const DENY_GUIDE = DENY.filter((t) => !RESUME_TEXT.includes(t.toLowerCase()));
 
 // Composed the same way the Worker composes it, so the gate tests what ships.
 const GUIDE_SYSTEM_PROMPT = buildGuidePrompt(FACTS_BRIEF);
@@ -185,7 +194,7 @@ describe("contract clause 4.1", () => {
   // provider or a live hostname can be caught before it is published under Mark's
   // own domain. A rule without a gate is a comment.
   const FORBIDDEN = [
-    "nexus", "autobots", "recon", "workstackos", "weassist.uk", "hetzner",
+    "nexus", "autobots", "recon", ...DENY_GUIDE, "hetzner",
     "netcup", "vultr", "recall.ai", "gohighlevel", "teramind", "clickup",
     "breezy", "pinecone", "apollo", "churn", "cve-",
   ];

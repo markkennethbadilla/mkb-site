@@ -179,7 +179,7 @@ A portfolio whose argument is its own engineering: every claim on the page links
 9b. **The fact corpus excludes age and date of birth.** Not a safety judgement: an
    age invites a judgement about the work that has nothing to do with the work,
    and in most markets an employer cannot ask for it at all. Also excluded: phone, address, health,
-   family, finances, employer system names, and the Hatchit ERP metrics, which
+   family, finances, employer system names, and the driftwood-one ERP metrics, which
    have no artifact behind them unlike everything else he claims. See decision 27
    for what was settled about describing the work itself.
 9c. **The cache is lexical, and says so.** Repeated questions are served from KV on
@@ -340,13 +340,13 @@ A portfolio whose argument is its own engineering: every claim on the page links
     `/#projects`, so a visitor who followed it arrived at a page identical to the
     one they left. Removed 2026-08-05 (Mark). Room back-links go to `/#projects`.
 
-31. **The positioning title is "Full Stack AI Engineer". The WeAssist role title
+31. **The positioning title is "Full Stack AI Engineer". The current role title
     stays "AI Engineer".** Changed 2026-08-08 at Mark's instruction: plain "AI
     Engineer" was undermining his experience by hiding the half of the work that is
     interfaces, services and schemas. Every place the site speaks in its own voice now
     says Full Stack AI Engineer - the hero line, the `basics.label` in
     `resume/resume.json`, and the guide's identity fact.
-    **The Experience entry for WeAssist was deliberately NOT changed**, because that
+    **The current Experience entry was deliberately NOT changed**, because that
     field reports the title his employer gave him and inflating it there would be a
     false claim about his employment rather than a positioning choice. The two can
     differ honestly, and a reader who notices the difference is reading it correctly.
@@ -404,8 +404,8 @@ scripts `probe-guide.mjs` and `bench-guide.mjs`) goes through `src/lib/spend-cap
 - The OpenRouter key's own usage is read first; calls stop at its credit limit and
   one alert goes out past 80 percent.
 - A refusal, a provider 402 or a limit error logs FAIL with the real error and
-  POSTs `{source:"budget-cap",...}` to `https://leads.weassist.uk/notify/ops-alert`
-  when a `NOTIFY_TOKEN` is set. This is a personal project, so the work token is
+  POSTs `{source:"budget-cap",...}` to the `OPS_ALERT_URL` endpoint (account-local env)
+  when `NOTIFY_TOKEN` and `OPS_ALERT_URL` are set. This is a personal project, so the work token is
   not copied here (rule 64); without it the FAIL log line is the record.
 
 Provider-side limit (set 2026-11-07 in the OpenRouter UI, key "portfolio",
@@ -545,7 +545,7 @@ Each defect met became a check that fails if it returns:
 | A POST answered before it was recorded | `worker/records-first.test.ts` (source order and rows) |
 | Guide and demo endpoints open to scripted abuse | edge burst limiter, per-IP and pool caps, model-call ceiling, key spend limits (Turnstile optional, verified when sent); `worker/bot-check.test.ts` |
 | A browser navigation to `/api/*` got the static 404 page (Workers Assets answers navigations first) | `run_worker_first: ["/api/*"]` in wrangler.jsonc; `e2e/smoke.spec.ts` navigation case (fails with 404 without it) |
-| The guide said it did not know his current work | current-role fact in `src/lib/public-facts.ts`; `evals/golden/guide.yaml` case "Current work names WeAssist" |
+| The guide said it did not know his current work | current-role fact in `src/lib/public-facts.ts`; `evals/golden/guide.yaml` case "Current work names the current employer" |
 | The bot check added a 403 the API contract did not list | `openapi.json`; `e2e/fuzz.spec.ts` (Schemathesis ST103) |
 
 ### Security scan

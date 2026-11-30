@@ -22,6 +22,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOMS, OPEN_ROOMS, SITE_HUE } from "../src/lib/demos/registry.ts";
 
+// Employer names live in the account-local denylist (agentops spec 148), never in this repo.
+const DENY_FILE = join(process.env.USERPROFILE || "", "cloud", "agent-state", "employer-denylist.tsv");
+const DENY = existsSync(DENY_FILE)
+  ? readFileSync(DENY_FILE, "utf8").split(/\r?\n/).filter((l) => l && !l.startsWith("#")).map((l) => (l.split("\t")[1] || "").trim()).filter(Boolean)
+  : [];
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const exists = (p) => existsSync(join(ROOT, p));
@@ -386,8 +392,8 @@ describe("contract", () => {
   // fast and from memory, and it is published under Mark's own domain beside his
   // employer's name. This is the last place a system name can be caught.
   const FORBIDDEN = [
-    "nexus", "autobots", "recon", "workstackos", "weassist", "hatchit",
-    "weassist.uk", "hetzner", "netcup", "vultr", "cve-",
+    "nexus", "autobots", "recon", "hetzner", "netcup", "vultr", "cve-",
+    ...DENY,
   ];
   const FORBIDDEN_RE = FORBIDDEN.map(
     (t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i")

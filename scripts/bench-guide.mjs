@@ -23,7 +23,7 @@ import { alertIfLimitError, checkRunCap, MAX_OUTPUT_TOKENS } from "../src/lib/sp
 import { ok } from "./log.mjs";
 
 // Optional alert token from the environment; personal project, so the work token is not used (rule 64).
-const capCtx = { project: "mkb-site scripts", keySlug: "openrouter/personal-api-key", notifyToken: process.env.NOTIFY_TOKEN };
+const capCtx = { project: "mkb-site scripts", keySlug: "openrouter/personal-api-key", notifyToken: process.env.NOTIFY_TOKEN, alertUrl: process.env.OPS_ALERT_URL };
 
 const cred = vaultRow("openrouter/personal-api-key");
 

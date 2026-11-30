@@ -6,7 +6,7 @@
     - { type: icontains, value: Cebu Institute of Technology }
     - { type: icontains, value: education }
 
-- description: Current work names WeAssist
+- description: Current work names the current employer
   vars: { question: What is he working on right now? }
   assert:
     - { type: contains, value: respond }

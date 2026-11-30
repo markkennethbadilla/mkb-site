@@ -43,19 +43,18 @@ export interface CapContext {
   project: string;
   keySlug: string;
   notifyToken?: string;
+  alertUrl?: string;
 }
-
-const ALERT_URL = "https://leads.weassist.uk/notify/ops-alert";
 
 export async function alertCap(ctx: CapContext, cap: string, spend: string, skipped: string, error: string) {
   const detail = `project=${ctx.project} key=${ctx.keySlug} cap=${cap} spend=${spend} skipped=${skipped}`;
   console.error(`FAIL budget-cap ${detail} error=${error}`);
-  if (!ctx.notifyToken) {
-    console.error("FAIL budget-cap alert not sent: no notify token configured");
+  if (!ctx.notifyToken || !ctx.alertUrl) {
+    console.error("FAIL budget-cap alert not sent: NOTIFY_TOKEN or OPS_ALERT_URL not configured");
     return;
   }
   try {
-    const res = await fetch(ALERT_URL, {
+    const res = await fetch(ctx.alertUrl, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${ctx.notifyToken}` },
       body: JSON.stringify({ source: "budget-cap", title: `budget cap hit: ${ctx.project}`, detail, level: "warn" }),

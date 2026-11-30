@@ -66,7 +66,7 @@ Against the coverage register in mkb-agentops, skill cover-the-whole-lifecycle.
 - [x] R03 healthchecks.io `mkb-site arena sweep (hourly)` pinged by `scheduled()` in worker/index.ts (secret HC_SWEEP_PING), all channels
 - [x] R04 n/a: not a Coolify service
 - [x] R05 one ntfy topic, notification `Page Mark's phone (ntfy, loud on down only)` (personal-infra spec 003)
-- [x] R06 n/a: not a WeAssist server or site
+- [x] R06 n/a: not a driftwood-two server or site
 - [x] R07 n/a: no daily check of its own
 - [x] R08 n/a: not a server
 - [x] R09 n/a: not a server
