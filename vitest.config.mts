@@ -42,6 +42,8 @@ export default defineConfig({
       // hand drifts from production silently, and the two-database split these
       // tests exist to defend is declared in exactly one place.
       wrangler: { configPath: "./wrangler.jsonc" },
+      // The AI binding is remote-only; the pre-push gate has no Cloudflare token, and no test calls the model.
+      remoteBindings: false,
       miniflare: {
         bindings: {
           // Cloudflare's always-pass Turnstile test secret; worker/bot-check.ts never calls out with it.
