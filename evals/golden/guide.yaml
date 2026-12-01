@@ -10,7 +10,7 @@
   vars: { question: What is he working on right now? }
   assert:
     - { type: contains, value: respond }
-    - { type: icontains, value: WeAssist }
+    - { type: icontains, value: Sphere }
 
 - description: Contact goes to the contact section
   vars: { question: How do I get in touch with him? }

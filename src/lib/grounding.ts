@@ -189,7 +189,7 @@ export const GROUNDING_CASES: { answer: string; grounded: boolean; why: string }
     why: "Invented employer and title.",
   },
   {
-    answer: "He has been an AI Engineer at WeAssist since March 2026.",
+    answer: "He has been an AI Product Owner at Sphere Technology since December 2026.",
     grounded: true,
     why: "Every proper noun and the year are licensed by the current-role fact.",
   },

@@ -502,6 +502,8 @@ Register R19. Rule 2 holds: what is replaced is deleted once its dependents move
 
 ### Site down
 
+Taken down on purpose since 2026-12-01: a zone WAF custom rule "low-profile takedown" (id `6c1ec2e4b11745f3b54f47d3e6ccd1ca`, zone markkennethbadilla.com) blocks both hostnames with a 403; `workers.dev` is off. To bring the site back, disable that rule in the zone's custom rules; nothing else changed.
+
 Check the layers in order, stop at the first that fails:
 
 1. `curl -sI https://markkennethbadilla.com/` and `/api/health`. 5xx from the Worker: `node scripts/cf.mjs tail` for the error, then roll back (above).

@@ -68,9 +68,9 @@ export const PUBLIC_FACTS: PublicFact[] = [
   },
   {
     id: "current-role",
-    text: "He has been an AI Engineer at WeAssist since March 2026, and it is what he is working on right now: his current, full-time remote job, building AI and data automation.",
-    terms: ["WeAssist", "March", "2026", "AI", "Engineer"],
-    figures: [{ value: "2026", near: ["weassist", "march", "since", "joined", "role"] }],
+    text: "Since December 2026 he has been an AI Product Owner at Sphere Technology, on a remote contract. Before that he was an AI Engineer at WeAssist from March 2026 to December 2026.",
+    terms: ["Sphere", "Technology", "Product", "Owner", "WeAssist", "March", "December", "2026", "AI", "Engineer"],
+    figures: [{ value: "2026", near: ["sphere", "weassist", "march", "december", "since", "joined", "role"] }],
   },
   {
     id: "previous-role",

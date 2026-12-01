@@ -26,9 +26,16 @@
   },
   "work": [
     {
+      "name": "Sphere Technology",
+      "position": "AI Product Owner",
+      "startDate": "2026-12",
+      "highlights": ["Independent contract as AI Product Owner, remote."]
+    },
+    {
       "name": "WeAssist",
       "position": "AI Engineer",
       "startDate": "2026-03",
+      "endDate": "2026-12",
       "highlights": [
         "Built the internal operations platform (Next.js, PostgreSQL) in ten weeks, on additive-only migrations.",
         "Built an unattended LLM extraction pipeline that turns meeting transcripts into a structured signals database.",

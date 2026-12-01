@@ -51,7 +51,7 @@ export const DATA = {
   // tests/guide.test.mjs only scan double-quoted literals for employer-confidential words
   // and a template literal would silently leave the scan.
   summaryLede: [
-    ["What I own", "AI and data automation at WeAssist, end to end."],
+    ["What I own", "AI product ownership at Sphere Technology, on contract."],
     ["What arrived", "A goal rather than a backlog."],
     [
       "What I built first",
@@ -230,6 +230,17 @@ export const DATA = {
   // last element is the judgement call, and the figures sit between them.
   work: [
     {
+      company: "Sphere Technology",
+      href: "https://spheretechnology.com",
+      badges: ["Contract"],
+      location: "Remote",
+      title: "AI Product Owner",
+      logoUrl: "",
+      start: "December 2026",
+      end: "Present",
+      description: ["Independent contract as AI Product Owner."],
+    },
+    {
       company: "WeAssist",
       href: "https://weassist.io",
       badges: [],
@@ -237,7 +248,7 @@ export const DATA = {
       title: "AI Engineer",
       logoUrl: "/weassist.png",
       start: "March 2026",
-      end: "Present",
+      end: "December 2026",
       // The three figures folded in here - 55 scattered permissions, 180+ gate checks, the
       // 18-step deploy pipeline - are already published on this site in
       // src/lib/public-facts.ts. Scope and figures are the honest answer to a short tenure.
