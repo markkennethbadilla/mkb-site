@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { vaultRow } from "./scripts/vault.mjs";
 
 /**
  * Browser smoke tests for the three exhibition rooms.
@@ -22,6 +23,9 @@ import { defineConfig, devices } from "@playwright/test";
  * Chromium only. Three engines for a smoke test buys coverage of rendering
  * differences that nothing here asserts on.
  */
+
+// wrangler dev proxies the AI binding to Cloudflare, so it needs a token; the gate passes none (Trunk strips env), so read it from the vault like scripts/promptfoo.mjs.
+process.env.CLOUDFLARE_API_TOKEN ??= vaultRow("cloudflare/iammkb2002-workers-deploy").secret_value;
 
 const PORT = 8788;
 
