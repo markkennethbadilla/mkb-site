@@ -44,7 +44,7 @@ export default defineConfig({
   reporter: "list",
   // The rooms declare up to 14 seconds of work and the first navigation pays for
   // a cold Worker isolate on top of that.
-  timeout: 90_000,
+  timeout: 60_000,
   expect: { timeout: 20_000 },
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
