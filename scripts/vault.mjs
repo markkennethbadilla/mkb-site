@@ -27,7 +27,7 @@ const VAULT_CLI = process.env.MKB_VAULT_CLI ?? "A:/personal-markkennethbadilla/m
  */
 export function vaultRow(slug) {
   const show = (attr) =>
-    execFileSync("node", [VAULT_CLI, "show", slug, "--attr", attr, "--role", "personal"], { encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] }).replace(/\r?\n$/, "");
+    execFileSync("node", [VAULT_CLI, "show", slug, "--attr", attr, "--role", "personal"], { encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], windowsHide: true }).replace(/\r?\n$/, "");
   let secret_value, username_or_client_id;
   try {
     secret_value = show("Password");
