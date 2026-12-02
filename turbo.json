@@ -59,7 +59,7 @@
     },
     "build": {
       "inputs": [
-        "src/**",
+        "src/**", "!src/**/*.test.*",
         "public/**",
         "content/**",
         "resume/**",
@@ -100,8 +100,8 @@
       ],
       "inputs": [
         "e2e/**",
-        "src/**",
-        "worker/**",
+        "src/**", "!src/**/*.test.*",
+        "worker/**", "!worker/**/*.test.ts",
         "public/**",
         "migrations/**",
         "wrangler.jsonc",
@@ -113,7 +113,7 @@
     "fuzz": {
       "inputs": [
         "openapi.json",
-        "worker/**",
+        "worker/**", "!worker/**/*.test.ts",
         "migrations/**",
         "e2e/fuzz.spec.ts",
         "wrangler.jsonc",

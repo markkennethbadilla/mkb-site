@@ -19,3 +19,4 @@
 
 - `SPEC.md` regrouped into What, Why, How, Reads and writes, Run check and hand over.
 - `turbo.json` holds every gate task and its inputs; `bun run scheduled` holds the weekly ones.
+- The build, `e2e` and `fuzz` inputs leave out unit test files (`src/**/*.test.*`, `worker/**/*.test.ts`): the built Worker never loads them, and `lint`, `typecheck`, `test` and `test:worker` still hash them, so a test-only edit skips the browser run and nothing else.
