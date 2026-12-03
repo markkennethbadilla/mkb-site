@@ -49,6 +49,7 @@ Against the coverage register in mkb-agentops, skill cover-the-whole-lifecycle.
 - [x] T23 worker/cache-golden.test.ts: 16 golden queries over the guide cache index, hit@1, hit@5 and MRR each floor 0.9 (baseline 0.938, 0.938, 0.944), in `bun run test:worker`; the guide has no vector or RAG search, its only retrieval is this lexical cache (worker/cache.ts)
 - [x] T24 specs/requirements.md (OpenFastTrace, one item per locked decision and SPEC.md section with its tests), traced on every push by Trunk action `trace-on-push`
 - [x] T25 gate test:worker, e2e and fuzz run through the shared `affected-tests.mjs` (vitest `--maxWorkers=2`, playwright `--only-changed`); check: `leanGuard()` (uncappedTests and unaffectedGate on package.json scripts) reports none
+- [x] T27 patches/playwright-core+1.65.1.patch (agentops patch) applied by patch-package in postinstall; check: `ls patches` matches the installed playwright-core version
 - [x] I01 SPEC.md "Records first (rule 43)", migrations/0008_inbound_requests.sql, worker/records-first.test.ts
 - [x] I02 n/a: no payment, ads or CRM vendor; Turnstile runs on Cloudflare's test keys locally
 - [x] I03 src/lib/analytics.ts (rule 91 options), src/components/analytics.tsx

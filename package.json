@@ -37,7 +37,8 @@
     "fuzz": "node A:/personal-markkennethbadilla/mkb-agentops/scripts/affected-tests.mjs -- playwright test --project=fuzz --pass-with-no-tests",
     "zap": "playwright test --project=zap",
     "evals": "node scripts/promptfoo.mjs",
-    "redteam": "node scripts/promptfoo.mjs redteam"
+    "redteam": "node scripts/promptfoo.mjs redteam",
+    "postinstall": "patch-package --error-on-fail"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "3.0.94",
@@ -94,7 +95,8 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.52.0",
     "vitest": "4.1.12",
-    "wrangler": "4.166.0"
+    "wrangler": "4.166.0",
+    "patch-package": "8.0.1"
   },
   "overrides": {
     "undici@7.29.0": "7.30.2",
